@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TutorMall · UI 设计方案原型（Web 三端）</title>
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --paper:#FAF8F4; --surface:#FFFFFF;
+  --ink:#1C1917; --ink-2:#57534E; --ink-3:#A8A29E; --line:#E7E2D9;
+  --primary:#0F766E; --primary-deep:#115E59; --primary-ink:#042F2E; --primary-soft:#D9F2EE;
+  --accent:#D97706; --accent-soft:#FEF3C7;
+  --success:#15803D; --warning:#B45309; --danger:#DC2626; --info:#1D4ED8;
+  --font-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --font-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --r-sm:8px; --r-md:10px; --r-lg:14px;
+  --shadow-card:0 1px 2px rgba(28,25,23,.05);
+  --shadow-hover:0 8px 24px -8px rgba(28,25,23,.14);
+  --ease:cubic-bezier(.25,1,.5,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ 页面骨架 ============ */
+.doc{max-width:1200px;margin:0 auto;padding:48px 32px 96px}
+.doc-head{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:48px}
+.doc-head .kicker{font-size:12px;letter-spacing:.18em;color:var(--primary);font-weight:600;margin-bottom:8px}
+.doc-head h1{font-family:var(--font-display);font-size:34px;font-weight:600;letter-spacing:.01em}
+.doc-head p{color:var(--ink-2);margin-top:10px;max-width:760px}
+h2.sec{font-family:var(--font-display);font-size:22px;font-weight:600;margin:56px 0 6px}
+.sec-note{color:var(--ink-2);font-size:13px;margin-bottom:20px}
+
+/* ============ 令牌展示 ============ */
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.token-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-card)}
+.token-card h3{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:14px;letter-spacing:.06em}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{height:52px;border-radius:var(--r-sm);border:1px solid rgba(28,25,23,.08);display:flex;align-items:flex-end;padding:6px}
+.sw span{font-size:10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw.light span{color:var(--ink);text-shadow:none}
+.type-scale div{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.type-scale div:last-child{border-bottom:none}
+.type-scale .lab{font-size:11px;color:var(--ink-3);width:52px;flex:none}
+
+/* ============ 组件展示 ============ */
+.comp-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:var(--r-md);font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all 120ms var(--ease);user-select:none}
+.btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn-p{background:var(--primary);color:#fff}
+.btn-p:hover{background:var(--primary-deep);transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+.btn-s{background:var(--surface);border-color:var(--primary);color:var(--primary)}
+.btn-s:hover{background:var(--primary-soft)}
+.btn-t{background:transparent;color:var(--primary)}
+.btn-t:hover{background:var(--primary-soft)}
+.btn-d{background:var(--surface);border-color:var(--danger);color:var(--danger)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.02em}
+.tag-amber{background:var(--accent-soft);color:var(--warning)}
+.tag-teal{background:var(--primary-soft);color:var(--primary)}
+.tag-green{background:#E5F4EA;color:var(--success)}
+.tag-grey{background:#F1EFEB;color:var(--ink-2)}
+.tag-red{background:#FBE9E9;color:var(--danger)}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-sm);background:var(--primary-soft);color:var(--primary-ink);font-size:12px;font-weight:500;letter-spacing:.05em}
+.seal{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:1.5px solid var(--primary);border-radius:6px;background:var(--surface);color:var(--primary);font-size:12px;font-weight:600;letter-spacing:.05em}
+.seal .dot{width:14px;height:14px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
+.star{color:var(--accent);font-size:13px}
+.score{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);font-size:15px}
+.money{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
+.money small{font-size:12px;color:var(--ink-2);font-weight:400}
+.input{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:14px;color:var(--ink);width:260px;transition:all 120ms var(--ease)}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+
+/* 老师卡 */
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-card);transition:all 200ms var(--ease);cursor:pointer}
+.tcard:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.tcard .top{display:flex;gap:12px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--primary-soft);color:var(--primary-deep);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;font-weight:600;flex:none}
+.tcard .name{font-weight:600;font-size:15px}
+.tcard .meta{font-size:12px;color:var(--ink-2);margin-top:1px}
+.tcard .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.tcard .bot{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-2)}
+.tcard .bot .money{margin-left:auto}
+
+/* ============ 浏览器窗口框（Web 端原型） ============ */
+.browser{background:#111;border-radius:16px;padding:8px;box-shadow:0 24px 48px -16px rgba(28,25,23,.28);margin-bottom:40px}
+.browser .bar{height:34px;background:#2A2926;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;flex:none}
+.browser .bar .url{margin-left:12px;flex:1;max-width:420px;height:20px;border-radius:10px;background:rgba(255,255,255,.10);color:#C8C4BE;font-size:11px;display:flex;align-items:center;padding:0 12px}
+.browser .scr{background:var(--paper);min-height:420px}
+.browser.wide .scr{display:grid;grid-template-columns:170px 1fr;min-height:520px}
+
+/* 家长端页面内布局 */
+.pnav{height:56px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 28px}
+.pnav .logo{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--primary-deep)}
+.pnav a{font-size:13px;color:var(--ink-2);text-decoration:none}
+.pnav a.on{color:var(--primary);font-weight:600}
+.pnav .sp{flex:1}
+.pnav .input{height:36px;width:280px}
+.playout{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 28px}
+.pfilter .grp{margin-bottom:18px}
+.pfilter .grp h5{font-size:12px;color:var(--ink-2);margin-bottom:8px;font-weight:600}
+.pfilter .fchip{margin:0 6px 8px 0}
+.fchip{height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;cursor:pointer}
+.fchip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* 老师主页布局 */
+.tprofile{display:grid;grid-template-columns:300px 1fr 300px;gap:20px;padding:22px 28px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-card)}
+.pcard h4{font-size:13px;font-weight:600;margin-bottom:10px}
+
+/* 周历条 */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:10px 0}
+.day{text-align:center;font-size:11px;color:var(--ink-2)}
+.day .cell{margin-top:4px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.day .cell.free{background:var(--primary-soft);border-color:transparent;color:var(--primary-ink);font-weight:500}
+.day .cell.busy{color:var(--ink-3);background:repeating-linear-gradient(135deg,#F5F3EF,#F5F3EF 4px,#EDEAE3 4px,#EDEAE3 8px);cursor:not-allowed}
+.day .cell.sel{border:2px solid var(--accent);color:var(--accent);font-weight:600;background:#FFFDF6}
+.day.today{color:var(--primary);font-weight:600}
+
+/* 评价条 */
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;margin-top:10px}
+.review .who{font-size:12px;color:var(--ink-2)}
+.review p{font-size:13px;margin-top:4px}
+
+/* 金额行 */
+.bill{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin-top:12px}
+.bill .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--ink-2)}
+.bill .row.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;color:var(--ink);align-items:baseline}
+.bill .row .money{font-size:22px;color:var(--accent)}
+
+/* 老师端时间轴 */
+.tl{position:relative;padding-left:20px;margin:6px 0 0}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:8px 0 14px}
+.tl-item::before{content:"";position:absolute;left:-19px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.tl-item.todo::before{background:var(--accent)}
+.tl-item .t{font-weight:600;font-size:13px}
+.tl-item .s{font-size:12px;color:var(--ink-2)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin-bottom:12px}
+.kpi .lab{font-size:12px;color:var(--ink-2)}
+.kpi .val{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:24px;font-weight:600;margin-top:2px}
+.kpi .sub{font-size:11px;color:var(--ink-3)}
+
+/* 侧边导航（老师端/管理端共用） */
+.side{background:var(--primary-ink);color:#CFE8E5;padding:16px 0;font-size:13px}
+.side .logo{font-family:var(--font-display);font-size:15px;font-weight:600;color:#fff;padding:0 18px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
+.side .nav{padding:7px 18px 7px 22px;position:relative;opacity:.75}
+.side .nav.on{opacity:1;color:#fff;background:rgba(255,255,255,.06)}
+.side .nav.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary-soft)}
+.main{padding:18px 22px}
+.crumbs{font-size:12px;color:var(--ink-3);margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpis .kpi{margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-card)}
+.panel h4{font-size:13px;font-weight:600;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--ink-3);font-weight:500;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #F0EDE7;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.audit-row .act a{font-size:12px;color:var(--primary);text-decoration:none;margin-right:8px}
+.audit-row .act a.no{color:var(--danger)}
+
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <header class="doc-head">
+    <div class="kicker">TUTORMALL · DESIGN SYSTEM v2</div>
+    <h1>家教预约管理系统 · 界面设计方案（Web 三端）</h1>
+    <p>方向：编辑风 × 教育手账。暖纸底、墨色字、青碧主色、琥珀点缀；衬线展示字体承担「教务、可信」的气质。<b>三端全部为 Web 页面</b>（家长端 / 老师端 / 管理端），桌面浏览器优先，不做移动端、小程序或 App。</p>
+  </header>
+
+  <!-- ============ 令牌 ============ -->
+  <h2 class="sec">一、设计令牌</h2>
+  <p class="sec-note">色彩 / 字体 / 圆角阴影的单一来源，三端复用，正文对比度全部满足 WCAG AA（≥4.5:1）。</p>
+  <div class="tokens">
+    <div class="token-card">
+      <h3>色彩</h3>
+      <div class="swatches">
+        <div class="sw" style="background:var(--primary)"><span>主 #0F766E</span></div>
+        <div class="sw" style="background:var(--primary-deep)"><span>深 #115E59</span></div>
+        <div class="sw" style="background:var(--accent)"><span>缀 #D97706</span></div>
+        <div class="sw" style="background:var(--danger)"><span>危 #DC2626</span></div>
+        <div class="sw light" style="background:var(--paper)"><span>纸 #FAF8F4</span></div>
+        <div class="sw" style="background:var(--ink)"><span>墨 #1C1917</span></div>
+        <div class="sw" style="background:var(--ink-2)"><span>灰 #57534E</span></div>
+        <div class="sw" style="background:var(--primary-ink)"><span>夜 #042F2E</span></div>
+      </div>
+    </div>
+    <div class="token-card">
+      <h3>字体阶</h3>
+      <div class="type-scale">
+        <div><span class="lab">28 大数</span><span style="font-family:var(--font-display);font-size:28px;font-weight:600">¥1,280.00</span></div>
+        <div><span class="lab">22 页题</span><span style="font-family:var(--font-display);font-size:22px;font-weight:600">老师主页</span></div>
+        <div><span class="lab">16 强调</span><span style="font-size:16px;font-weight:500">选择孩子档案</span></div>
+        <div><span class="lab">14 正文</span><span style="font-size:14px">本科在读 · 数学与应用数学</span></div>
+        <div><span class="lab">12 辅助</span><span style="font-size:12px;color:var(--ink-2)">入学年份 2024 · 已授课 46 节</span></div>
+      </div>
+    </div>
+    <div class="token-card">
+      <h3>圆角 / 阴影 / 间距</h3>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div style="width:44px;height:44px;background:var(--primary-soft);border-radius:8px"></div>
+        <div style="width:44px;height:44px;background:var(--primary-soft);border-radius:10px"></div>
+        <div style="width:44px;height:44px;background:var(--primary-soft);border-radius:14px"></div>
+        <div style="width:44px;height:44px;background:var(--primary-soft);border-radius:50%"></div>
+      </div>
+      <p style="font-size:12px;color:var(--ink-2);margin-top:10px">8 / 10 / 14 / 全圆。8pt 间距网格，卡片悬浮阴影带暖色偏移并上浮 2px。</p>
+    </div>
+  </div>
+
+  <!-- ============ 组件 ============ -->
+  <h2 class="sec">二、核心组件</h2>
+  <p class="sec-note">按钮四级制（每屏仅一个 Primary）；订单状态色全局一套，三端一致。</p>
+  <div class="comp-row">
+    <button class="btn btn-p">立即预约</button>
+    <button class="btn btn-s">联系老师</button>
+    <button class="btn btn-t">查看更多</button>
+    <button class="btn btn-d">申请退款</button>
+    <button class="btn btn-p" disabled>已约满</button>
+  </div>
+  <div class="comp-row" style="margin-top:16px">
+    <span class="tag tag-amber">待接单</span>
+    <span class="tag tag-teal">已确认</span>
+    <span class="tag tag-green">已完成</span>
+    <span class="tag tag-grey">已取消</span>
+    <span class="tag tag-red">退款中</span>
+    <span class="chip">初中数学</span>
+    <span class="seal"><span class="dot">✓</span>学信认证</span>
+    <span><span class="star">★</span> <span class="score">4.9</span> <span style="color:var(--ink-3);font-size:12px">· 128 条评价</span></span>
+    <span class="money">¥120<small>/小时</small></span>
+    <input class="input" placeholder="搜索科目、学校或老师姓名">
+  </div>
+
+  <!-- ============ 家长端 ============ -->
+  <h2 class="sec">三、家长端（Web）</h2>
+  <p class="sec-note">核心动线：搜索 → 看主页 → 约时段 → 支付。桌面宽屏下筛选栏固定在左栏，「边筛边看」。</p>
+
+  <div class="browser">
+    <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">tutormall.cn/parent/teachers</span></div>
+    <div class="scr">
+      <div class="pnav">
+        <span class="logo">TutorMall</span>
+        <a href="javascript:void 0" class="on">找老师</a>
+        <a href="javascript:void 0">我的订单</a>
+        <a href="javascript:void 0">优惠券</a>
+        <span class="sp"></span>
+        <input class="input" placeholder="搜索科目、学校或老师姓名">
+      </div>
+      <div class="playout">
+        <div class="pfilter">
+          <div class="grp"><h5>科目</h5>
+            <span class="fchip on">数学</span><span class="fchip">英语</span><span class="fchip">物理</span><span class="fchip">化学</span>
+          </div>
+          <div class="grp"><h5>年级</h5>
+            <span class="fchip">初中</span><span class="fchip on">初三</span><span class="fchip">高中</span>
+          </div>
+          <div class="grp"><h5>时薪</h5>
+            <span class="fchip">¥100 以下</span><span class="fchip on">¥100–150</span><span class="fchip">¥150 以上</span>
+          </div>
+          <div class="grp"><h5>可约时间</h5>
+            <span class="fchip">工作日晚上</span><span class="fchip">周末</span>
+          </div>
+        </div>
+        <div class="tgrid">
+          <div class="tcard">
+            <div class="top">
+              <div class="avatar">林</div>
+              <div><div class="name">林晓 <span class="seal" style="height:20px;font-size:11px"><span class="dot" style="width:12px;height:12px;font-size:8px">✓</span>学信认证</span></div><div class="meta">北京师范大学 · 数学与应用数学 · 大二</div></div>
+            </div>
+            <div class="chips"><span class="chip">初中数学</span><span class="chip">高中数学</span><span class="chip">竞赛入门</span></div>
+            <div class="bot"><span class="star">★</span><span class="score">4.9</span><span>46 节课</span><span>明天有 2 个空档</span><span class="money">¥120<small>/h</small></span></div>
+          </div>
+          <div class="tcard">
+            <div class="top">
+              <div class="avatar" style="background:var(--accent-soft);color:var(--warning)">陈</div>
+              <div><div class="name">陈思远 <span class="seal" style="height:20px;font-size:11px"><span class="dot" style="width:12px;height:12px;font-size:8px">✓</span>学信认证</span></div><div class="meta">华中科技大学 · 物理学 · 研一</div></div>
+            </div>
+            <div class="chips"><span class="chip">高中物理</span><span class="chip">初中物理</span></div>
+            <div class="bot"><span class="star">★</span><span class="score">4.7</span><span>23 节课</span><span>周三有 3 个空档</span><span class="money">¥100<small>/h</small></span></div>
+          </div>
+          <div class="tcard">
+            <div class="top">
+              <div class="avatar">苏</div>
+              <div><div class="name">苏晚晴 <span class="seal" style="height:20px;font-size:11px"><span class="dot" style="width:12px;height:12px;font-size:8px">✓</span>学信认证</span></div><div class="meta">华东师范大学 · 英语 · 大三</div></div>
+            </div>
+            <div class="chips"><span class="chip">中考英语</span><span class="chip">口语</span></div>
+            <div class="bot"><span class="star">★</span><span class="score">5.0</span><span>61 节课</span><span>周末全天可约</span><span class="money">¥150<small>/h</small></span></div>
+          </div>
+          <div class="tcard">
+            <div class="top">
+              <div class="avatar" style="background:var(--accent-soft);color:var(--warning)">高</div>
+              <div><div class="name">高铭</div><div class="meta">浙江大学 · 计算机 · 大四 <span class="tag tag-amber" style="margin-left:4px">审核中</span></div></div>
+            </div>
+            <div class="chips"><span class="chip">信息学竞赛</span></div>
+            <div class="bot"><span style="color:var(--ink-3)">暂无评价</span><span class="money">¥130<small>/h</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="browser">
+    <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">tutormall.cn/parent/teacher/1024</span></div>
+    <div class="scr">
+      <div class="pnav">
+        <span class="logo">TutorMall</span>
+        <a href="javascript:void 0">找老师</a>
+        <a href="javascript:void 0">我的订单</a>
+        <a href="javascript:void 0">优惠券</a>
+        <span class="sp"></span>
+      </div>
+      <div class="tprofile">
+        <div class="pcard">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+            <div class="avatar" style="width:64px;height:64px;font-size:24px">林</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:600">林晓</div>
+              <div style="font-size:12px;color:var(--ink-2)">北师大 · 数学与应用数学 · 大二</div>
+            </div>
+          </div>
+          <div style="margin-bottom:10px"><span class="seal"><span class="dot">✓</span>学信认证</span></div>
+          <div><span class="star">★</span> <span class="score" style="font-size:20px">4.9</span> <span style="font-size:12px;color:var(--ink-3)">· 128 条评价 · 46 节课</span></div>
+          <div class="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"><span class="chip">初中数学</span><span class="chip">高中数学</span><span class="chip">竞赛入门</span></div>
+          <div class="money" style="font-size:24px;color:var(--accent)">¥120<small>/小时</small></div>
+        </div>
+        <div class="pcard">
+          <h4>未来 7 天可约时段</h4>
+          <div class="week">
+            <div class="day today">今天<div class="cell busy">满</div></div>
+            <div class="day">周二<div class="cell free">19:00</div></div>
+            <div class="day">周三<div class="cell sel">19:00</div></div>
+            <div class="day">周四<div class="cell busy">满</div></div>
+            <div class="day">周五<div class="cell free">20:00</div></div>
+            <div class="day">周六<div class="cell free">10:00</div></div>
+            <div class="day">周日<div class="cell free">14:00</div></div>
+          </div>
+          <h4 style="margin-top:16px">家长评价</h4>
+          <div class="review"><div class="who"><span class="star">★</span> 5.0 · 王女士 · 初三数学</div><p>老师讲题思路很清楚，孩子月考从 82 提到 96。每次课后都有反馈小结。</p></div>
+          <div class="review"><div class="who"><span class="star">★</span> 5.0 · 刘先生 · 高一数学</div><p>准时、备课充分，孩子说比学校老师讲得明白。</p></div>
+        </div>
+        <div class="pcard" style="position:sticky;top:16px;height:fit-content">
+          <h4>预约下单</h4>
+          <div class="bill" style="margin-top:0">
+            <div class="row"><span>学员</span><span style="color:var(--ink);font-weight:500">小杨 · 初三 ▾</span></div>
+            <div class="row"><span>时段</span><span style="color:var(--ink)">周三 19:00–21:00</span></div>
+            <div class="row"><span>课时</span><span style="font-variant-numeric:tabular-nums">2 课时</span></div>
+            <div class="row"><span>优惠券</span><span style="color:var(--warning)">满 200 减 30</span></div>
+            <div class="row"><span>课时费</span><span style="font-variant-numeric:tabular-nums">¥240.00</span></div>
+            <div class="row"><span>券抵扣</span><span style="color:var(--success);font-variant-numeric:tabular-nums">−¥30.00</span></div>
+            <div class="row total"><span>实付</span><span class="money">¥210.00</span></div>
+          </div>
+          <button class="btn btn-p" style="width:100%;margin-top:12px;height:44px">立即预约</button>
+          <button class="btn btn-s" style="width:100%;margin-top:8px">先联系老师</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 老师端 ============ -->
+  <h2 class="sec">四、老师端（Web）</h2>
+  <p class="sec-note">「今日课程」时间轴永远在首屏——这是老师打开系统的 80% 动机。</p>
+  <div class="browser wide">
+    <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">tutormall.cn/teacher/dashboard</span></div>
+    <div class="scr">
+      <div class="side">
+        <div class="logo">TutorMall 老师端</div>
+        <div class="nav on">工作台</div>
+        <div class="nav">排课管理</div>
+        <div class="nav">我的订单</div>
+        <div class="nav">我的收入</div>
+        <div class="nav">入驻资料</div>
+      </div>
+      <div class="main">
+        <div class="crumbs">工作台 / 今日课程 · 10月18日 周六</div>
+        <div class="grid2">
+          <div class="panel">
+            <h4>今日课程（3 节）</h4>
+            <div class="tl">
+              <div class="tl-item"><div class="t">10:00–12:00 · 已结课 <span class="tag tag-green">已完成</span></div><div class="s">小杨 · 初三数学 · 待家长确认</div></div>
+              <div class="tl-item todo"><div class="t">14:00–16:00 · 待上课 <span class="tag tag-teal">已确认</span></div><div class="s">彤彤 · 五年级奥数 · 提醒已发</div></div>
+              <div class="tl-item todo"><div class="t">19:00–21:00 · 新订单 <span class="tag tag-amber">待接单</span></div><div class="s">初三数学 · 2 课时 · ¥240</div></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <button class="btn btn-p" style="height:40px">确认接单</button>
+              <button class="btn btn-s" style="height:40px">去排课</button>
+            </div>
+          </div>
+          <div>
+            <div class="kpi"><div class="lab">本月收入</div><div class="val">¥4,860</div><div class="sub">可提余额 ¥3,120 · 冻结 ¥1,740</div></div>
+            <div class="kpi"><div class="lab">本周已上课时</div><div class="val">12 节</div><div class="sub">较上周 +3 节</div></div>
+            <div class="kpi"><div class="lab">综合评分</div><div class="val" style="color:var(--accent)">4.9 ★</div><div class="sub">128 条评价 · 本周新增 6 条</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 管理端 ============ -->
+  <h2 class="sec">五、管理端（Web）</h2>
+  <p class="sec-note">深墨导航 + 青碧选中条；图表最多两色（青碧 + 琥珀），不做彩虹图。</p>
+  <div class="browser wide">
+    <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">tutormall.cn/admin/dashboard</span></div>
+    <div class="scr">
+      <div class="side">
+        <div class="logo">TutorMall 管理台</div>
+        <div class="nav on">数据看板</div>
+        <div class="nav">资质审核</div>
+        <div class="nav">订单管理</div>
+        <div class="nav">退款审核</div>
+        <div class="nav">优惠券</div>
+        <div class="nav">用户管理</div>
+        <div class="nav">操作日志</div>
+      </div>
+      <div class="main">
+        <div class="crumbs">首页 / 数据看板</div>
+        <div class="kpis">
+          <div class="kpi"><div class="lab">今日订单</div><div class="val">36</div><div class="sub">较昨日 +12%</div></div>
+          <div class="kpi"><div class="lab">今日 GMV</div><div class="val">¥8,640</div><div class="sub">平台抽成 ¥864</div></div>
+          <div class="kpi"><div class="lab">待审核老师</div><div class="val" style="color:var(--warning)">7</div><div class="sub">最久等待 21 小时</div></div>
+          <div class="kpi"><div class="lab">处理中退款</div><div class="val" style="color:var(--danger)">3</div><div class="sub">需 48 小时内响应</div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h4>近 30 天订单趋势</h4>
+            <svg viewBox="0 0 460 150" width="100%" height="150" role="img" aria-label="订单趋势折线图">
+              <line x1="30" y1="10" x2="30" y2="130" stroke="#E7E2D9"/>
+              <line x1="30" y1="130" x2="450" y2="130" stroke="#E7E2D9"/>
+              <polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"
+                points="40,110 70,100 100,105 130,88 160,92 190,78 220,82 250,66 280,72 310,58 340,64 370,48 400,55 440,40"/>
+              <polyline fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"
+                points="40,118 70,112 100,114 130,104 160,106 190,96 220,98 250,90 280,92 310,84 340,86 370,74 400,78 440,68"/>
+              <circle cx="440" cy="40" r="4" fill="#0F766E"/>
+            </svg>
+            <div style="font-size:11px;color:var(--ink-2)">— 订单量 &nbsp;&nbsp;- - GMV</div>
+          </div>
+          <div class="panel">
+            <h4>资质审核队列</h4>
+            <table>
+              <thead><tr><th>老师</th><th>学校 / 专业</th><th class="num">等待</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr class="audit-row"><td>周子墨</td><td>复旦 · 化学</td><td class="num">21h</td><td class="act"><a href="javascript:void 0">通过</a><a href="javascript:void 0" class="no">驳回</a></td></tr>
+                <tr class="audit-row"><td>何雨桐</td><td>人大 · 英语</td><td class="num">14h</td><td class="act"><a href="javascript:void 0">通过</a><a href="javascript:void 0" class="no">驳回</a></td></tr>
+                <tr class="audit-row"><td>高铭</td><td>浙大 · 计算机</td><td class="num">9h</td><td class="act"><a href="javascript:void 0">通过</a><a href="javascript:void 0" class="no">驳回</a></td></tr>
+                <tr class="audit-row"><td>杜若飞</td><td>南大 · 物理</td><td class="num">4h</td><td class="act"><a href="javascript:void 0">通过</a><a href="javascript:void 0" class="no">驳回</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>TutorMall · UI 设计方案 v2（Web 三端） · 2026-10-18</span>
+    <span>令牌 → 组件 → 页面 → Element Plus 变量覆盖落地 · WCAG AA</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+/* ==========================================================================
+ * Element Plus 主题变量覆盖
+ * 来源：docs/ui-design.md v2 第六节
+ * 说明：必须在 element-plus/dist/index.css 之后引入
+ * ========================================================================== */
+
+:root {
+  /* ---------- 主色与语义色 ---------- */
+  --el-color-primary: #0F766E;
+  --el-color-primary-light-3: #3D948C;
+  --el-color-primary-light-5: #76B6B0;
+  --el-color-primary-light-7: #B2DCD8;
+  --el-color-primary-light-8: #D9F2EE;
+  --el-color-primary-light-9: #EEF8F6;
+  --el-color-primary-dark-2: #115E59;
+
+  --el-color-success: #15803D;
+  --el-color-success-light-3: #4CA86C;
+  --el-color-success-light-5: #86CB9E;
+  --el-color-success-light-7: #BFE7CC;
+  --el-color-success-light-8: #D8F0E0;
+  --el-color-success-light-9: #EAF7EE;
+  --el-color-success-dark-2: #10612F;
+
+  --el-color-warning: #B45309;
+  --el-color-warning-light-3: #CB7A3B;
+  --el-color-warning-light-5: #E1A26E;
+  --el-color-warning-light-7: #EFCBAB;
+  --el-color-warning-light-8: #F6E0C9;
+  --el-color-warning-light-9: #FBF1E4;
+  --el-color-warning-dark-2: #90430A;
+
+  --el-color-danger: #DC2626;
+  --el-color-danger-light-3: #E45858;
+  --el-color-danger-light-5: #EC8B8B;
+  --el-color-danger-light-7: #F4BEBE;
+  --el-color-danger-light-8: #F9D7D7;
+  --el-color-danger-light-9: #FDEFEF;
+  --el-color-danger-dark-2: #B01E1E;
+
+  --el-color-error: #DC2626;
+  --el-color-error-light-3: #E45858;
+  --el-color-error-light-5: #EC8B8B;
+  --el-color-error-light-7: #F4BEBE;
+  --el-color-error-light-8: #F9D7D7;
+  --el-color-error-light-9: #FDEFEF;
+  --el-color-error-dark-2: #B01E1E;
+
+  --el-color-info: #1D4ED8;
+
+  /* ---------- 文字 ---------- */
+  --el-text-color-primary:   #1C1917;
+  --el-text-color-regular:   #57534E;
+  --el-text-color-secondary: #78716C;
+  --el-text-color-placeholder: #A8A29E;
+  --el-text-color-disabled:  #A8A29E;
+
+  /* ---------- 边框与底色 ---------- */
+  --el-border-color:       #E7E2D9;
+  --el-border-color-light: #E7E2D9;
+  --el-border-color-lighter: #EDE9E0;
+  --el-border-color-extra-light: #F2EFE8;
+  --el-border-color-hover: #0F766E;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+
+  --el-bg-color:        #FFFFFF;
+  --el-bg-color-page:   #FAF8F4;
+  --el-fill-color:      #F2EFE8;
+  --el-fill-color-light: #F7F5EF;
+  --el-fill-color-lighter: #FAF8F4;
+  --el-fill-color-blank: #FFFFFF;
+
+  /* ---------- 字体 ---------- */
+  --el-font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --el-font-size-base: 14px;
+
+  /* ---------- 组件尺寸 ---------- */
+  --el-component-size: 40px;
+  --el-component-size-large: 44px;
+}
+
+/* ==========================================================================
+ * 组件级细化（令牌无法表达的交互）
+ * ========================================================================== */
+
+/* 按钮：高度 40 / 圆角 10 / hover 加深上浮 1px / 焦点环 2px 青碧 */
+.el-button {
+  height: var(--el-component-size);
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease-out-quart),
+              border-color var(--dur-fast) var(--ease-out-quart),
+              color var(--dur-fast) var(--ease-out-quart),
+              transform var(--dur-fast) var(--ease-out-quart),
+              box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.el-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.el-button--primary:not(.is-disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.45);
+}
+
+.el-button--primary:not(.is-disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.el-button--large {
+  height: var(--el-component-size-large);
+}
+
+/* 输入框：聚焦边变青碧 + 3px 浅青碧外环 */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset,
+              0 0 0 3px var(--el-color-primary-light-8);
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius-sm);
+}
+
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset,
+              0 0 0 3px var(--el-color-primary-light-8);
+}
+
+/* 卡片 */
+.el-card {
+  border-radius: var(--radius-lg);
+  border-color: var(--el-border-color);
+  box-shadow: var(--shadow-card);
+}
+
+/* 表格：表头暖灰底、行 hover 浅青碧、边框暖灰 */
+.el-table {
+  --el-table-header-bg-color: #F2EFE8;
+  --el-table-header-text-color: var(--el-text-color-regular);
+  --el-table-row-hover-bg-color: var(--el-color-primary-light-9);
+  --el-table-border-color: var(--el-border-color);
+  --el-table-tr-bg-color: var(--el-bg-color);
+}
+
+/* 弹窗与抽屉圆角 */
+.el-dialog,
+.el-message-box {
+  border-radius: var(--radius-lg);
+}
+
+.el-drawer__header {
+  color: var(--el-text-color-primary);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* 消息通知与弹层 */
+.el-message {
+  border-radius: var(--radius-md);
+}
+
+.el-notification {
+  border-radius: var(--radius-lg);
+}
+
+/* Tabs：选中下划青碧，宽度与文字对齐 */
+.el-tabs__item {
+  font-size: var(--fs-md);
+}
+
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+  color: var(--el-color-primary);
+}
+
+.el-tabs__active-bar {
+  background-color: var(--el-color-primary);
+}
+
+/* 分页当前页 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--el-color-primary);
+}
+
+/* 评分星标统一琥珀 */
+.el-rate__icon {
+  color: var(--accent);
+}
+
+/* 步骤条 */
+.el-step__title.is-process,
+.el-step__head.is-process {
+  color: var(--el-color-primary);
+  border-color: var(--el-color-primary);
+}
+
+.el-step__title.is-finish,
+.el-step__head.is-finish {
+  color: var(--el-color-primary);
+  border-color: var(--el-color-primary);
+}
+
+/* 必填标记用琥珀色（不用红，避免「还没填就先报错」的攻击性） */
+.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label::before,
+.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label-wrap > .el-form-item__label::before {
+  color: var(--accent);
+}
+
+/* 滚动条（WebKit）：细、暖灰 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3CE;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A29E;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

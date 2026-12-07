@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tutormall.module.teacher.mapper.TeacherSearchMapper">
+
+    <select id="selectTeacherPage" resultType="com.example.tutormall.module.teacher.vo.TeacherCardVO">
+        SELECT tp.id,
+               tp.user_id        AS userId,
+               u.nickname        AS nickname,
+               u.avatar          AS avatar,
+               tp.real_name      AS realName,
+               tp.school         AS school,
+               tp.major          AS major,
+               tp.grade_level    AS gradeLevel,
+               tp.education_stage AS educationStage,
+               tp.city           AS city,
+               tp.district       AS district,
+               tp.teach_mode     AS teachMode,
+               tp.hourly_price   AS hourlyPrice,
+               tp.rating_avg     AS ratingAvg,
+               tp.rating_count   AS ratingCount,
+               tp.order_count    AS orderCount,
+               tp.teach_style    AS teachStyle,
+               tp.intro          AS intro
+          FROM teacher_profile tp
+          LEFT JOIN sys_user u ON u.id = tp.user_id AND u.deleted = 0 AND u.status = 1
+         WHERE tp.deleted = 0
+           AND tp.audit_status = 1
+           AND tp.status = 1
+        <if test="q.keyword != null and q.keyword != ''">
+            AND (tp.real_name LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR tp.school LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR tp.major LIKE CONCAT('%', #{q.keyword}, '%')
+                 OR tp.advantage_desc LIKE CONCAT('%', #{q.keyword}, '%'))
+        </if>
+        <if test="q.city != null and q.city != ''">
+            AND tp.city = #{q.city}
+        </if>
+        <if test="q.teachMode != null">
+            AND (tp.teach_mode = #{q.teachMode} OR tp.teach_mode = 3)
+        </if>
+        <if test="q.minPrice != null">
+            AND tp.hourly_price &gt;= #{q.minPrice}
+        </if>
+        <if test="q.maxPrice != null">
+            AND tp.hourly_price &lt;= #{q.maxPrice}
+        </if>
+        <if test="q.subjectId != null or q.gradeId != null">
+            AND EXISTS (
+                SELECT 1 FROM teacher_subject ts
+                 WHERE ts.teacher_id = tp.id AND ts.deleted = 0 AND ts.status = 1
+                <if test="q.subjectId != null">AND ts.subject_id = #{q.subjectId}</if>
+                <if test="q.gradeId != null">AND ts.grade_id = #{q.gradeId}</if>
+            )
+        </if>
+        <choose>
+            <when test="q.sort == 'rating'">ORDER BY tp.rating_avg DESC, tp.rating_count DESC, tp.id DESC</when>
+            <when test="q.sort == 'price_asc'">ORDER BY tp.hourly_price ASC, tp.rating_avg DESC</when>
+            <when test="q.sort == 'price_desc'">ORDER BY tp.hourly_price DESC, tp.rating_avg DESC</when>
+            <when test="q.sort == 'orders'">ORDER BY tp.order_count DESC, tp.rating_avg DESC</when>
+            <otherwise>ORDER BY tp.is_recommend DESC, tp.rating_avg DESC, tp.order_count DESC, tp.id DESC</otherwise>
+        </choose>
+    </select>
+
+</mapper>

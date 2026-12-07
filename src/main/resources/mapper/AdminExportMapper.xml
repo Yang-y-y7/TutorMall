@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tutormall.module.system.export.mapper.AdminExportMapper">
+
+    <select id="selectOrders" resultType="com.example.tutormall.module.system.export.vo.OrderExportVO">
+        SELECT o.order_no                        AS orderNo,
+               o.student_name                    AS studentName,
+               o.student_grade                   AS studentGrade,
+               u.nickname                        AS parentName,
+               o.contact_phone                   AS contactPhone,
+               tp.real_name                      AS teacherName,
+               tp.school                         AS teacherSchool,
+               c.course_name                     AS courseName,
+               s.subject_name                    AS subjectName,
+               g.grade_name                      AS gradeName,
+               DATE_FORMAT(o.teach_date, '%Y-%m-%d')                AS teachDate,
+               TIME_FORMAT(o.start_time, '%H:%i')                   AS startTime,
+               TIME_FORMAT(o.end_time, '%H:%i')                     AS endTime,
+               CAST(o.unit_price AS CHAR)                            AS unitPrice,
+               CAST(o.pay_amount AS CHAR)                            AS payAmount,
+               CAST(o.platform_fee AS CHAR)                          AS platformFee,
+               CAST(o.teacher_income AS CHAR)                        AS teacherIncome,
+               o.status                          AS status,
+               DATE_FORMAT(o.create_time, '%Y-%m-%d %H:%i:%s')      AS createTime
+          FROM booking_order o
+          LEFT JOIN sys_user u        ON u.id = o.parent_id AND u.deleted = 0
+          LEFT JOIN teacher_profile tp ON tp.id = o.teacher_id AND tp.deleted = 0
+          LEFT JOIN course c          ON c.id = o.course_id AND c.deleted = 0
+          LEFT JOIN sys_subject s     ON s.id = o.subject_id AND s.deleted = 0
+          LEFT JOIN sys_grade g       ON g.id = o.grade_id AND g.deleted = 0
+         WHERE o.deleted = 0
+        <if test="status != null">
+            AND o.status = #{status}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (o.order_no LIKE CONCAT('%', #{keyword}, '%')
+                 OR o.student_name LIKE CONCAT('%', #{keyword}, '%')
+                 OR o.contact_phone LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+         ORDER BY o.id DESC
+         LIMIT #{limit}
+    </select>
+
+    <select id="selectRefunds" resultType="com.example.tutormall.module.system.export.vo.RefundExportVO">
+        SELECT r.refund_no                       AS refundNo,
+               r.order_no                        AS orderNo,
+               pu.nickname                       AS parentName,
+               tp.real_name                      AS teacherName,
+               CONCAT(o.student_name, ' ', DATE_FORMAT(o.teach_date, '%Y-%m-%d'),
+                      ' ', TIME_FORMAT(o.start_time, '%H:%i'))    AS orderSummary,
+               CAST(r.refund_amount AS CHAR)                  AS refundAmount,
+               CAST(r.penalty_amount AS CHAR)                 AS penaltyAmount,
+               r.refund_type                     AS refundType,
+               r.reason                          AS reason,
+               r.status                          AS status,
+               DATE_FORMAT(r.create_time, '%Y-%m-%d %H:%i:%s') AS createTime,
+               DATE_FORMAT(r.audit_time, '%Y-%m-%d %H:%i:%s')  AS auditTime,
+               r.audit_remark                    AS auditRemark
+          FROM refund_record r
+          LEFT JOIN booking_order o   ON o.id = r.order_id AND o.deleted = 0
+          LEFT JOIN sys_user pu       ON pu.id = o.parent_id AND pu.deleted = 0
+          LEFT JOIN teacher_profile tp ON tp.id = r.teacher_id AND tp.deleted = 0
+         WHERE r.deleted = 0
+        <if test="status != null">
+            AND r.status = #{status}
+        </if>
+         ORDER BY r.id DESC
+         LIMIT #{limit}
+    </select>
+
+</mapper>

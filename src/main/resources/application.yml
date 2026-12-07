@@ -1,0 +1,99 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: tutor-mall
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/tutor_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      password:
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 32
+          max-idle: 16
+          min-idle: 4
+          max-wait: 3000ms
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.example.tutormall.module
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 业务配置
+tutor:
+  jwt:
+    secret: ${JWT_SECRET:TutorMall2026JwtSecretKeyForGraduationProjectDemoOnlyChangeInProduction}
+    expire-seconds: 7200          # access token 有效期 2 小时
+    header: Authorization
+    prefix: "Bearer "
+  pay:
+    platform-fee-rate: 0.10       # 平台抽成比例
+    order-expire-minutes: 15      # 待支付订单超时时间
+    auto-confirm-days: 7          # 课后自动确认天数
+    free-cancel-hours: 24         # 开课前可全额退款的时限
+    penalty-rate: 0.20            # 违约金比例
+  sms:
+    mock: true                    # 模拟发送：验证码直接回显在响应里，接入真实短信服务后改为 false
+  upload:
+    path: ./uploads               # 本地存储根目录
+    url-prefix: /uploads          # 对外访问前缀
+
+# 接口文档
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: 实体类列表
+
+logging:
+  level:
+    root: info
+    com.example.tutormall: debug

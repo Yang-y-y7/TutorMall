@@ -1,0 +1,197 @@
+/* ==========================================================================
+ * TutorMall 设计令牌（Design Tokens）
+ * 来源：docs/ui-design.md v2 第二节，暖纸 × 墨色 × 青碧 × 琥珀
+ * 使用纪律：颜色一律用变量，禁止在组件里硬编码十六进制色值
+ * ========================================================================== */
+
+:root {
+  /* ---------- 背景与文字：暖纸 + 墨色，不用纯黑纯白 ---------- */
+  --paper:      #FAF8F4;   /* 页面底色 */
+  --surface:    #FFFFFF;   /* 卡片 */
+  --ink:        #1C1917;   /* 主文字 stone-900 */
+  --ink-2:      #57534E;   /* 次要文字 stone-600 */
+  --ink-3:      #A8A29E;   /* 辅助/占位 stone-400 */
+  --line:       #E7E2D9;   /* 分隔线（暖灰） */
+
+  /* ---------- 主色：青碧 teal（成长、专注、教育） ---------- */
+  --primary:        #0F766E;  /* teal-700，主按钮/选中态 */
+  --primary-deep:   #115E59;  /* teal-800，hover */
+  --primary-ink:    #042F2E;  /* teal-950，深色文字场景 */
+  --primary-soft:   #D9F2EE;  /* 浅底标签 */
+  --primary-faint:  #EEF8F6;  /* 更浅的悬浮底 */
+
+  /* ---------- 点缀：琥珀（评分星星、重点 CTA、金额） ---------- */
+  --accent:      #D97706;  /* amber-600 */
+  --accent-deep: #B45309;  /* amber-700 */
+  --accent-soft: #FEF3C7;  /* amber-100 */
+
+  /* ---------- 语义色 ---------- */
+  --success: #15803D;  /* green-700 */
+  --warning: #B45309;  /* amber-700 */
+  --danger:  #DC2626;  /* red-600 */
+  --info:    #1D4ED8;  /* blue-700 */
+
+  /* 无障碍：以上文字色在对应底上的对比度均 ≥ 4.5:1（WCAG AA） */
+
+  /* ---------- 字体 ---------- */
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-num: "Noto Serif SC", "Songti SC", serif;
+
+  /* 字阶（1.25 比例） */
+  --fs-xs:  12px;
+  --fs-sm:  13px;
+  --fs-md:  14px;   /* 正文基准 */
+  --fs-lg:  16px;
+  --fs-xl:  18px;
+  --fs-2xl: 22px;   /* 页面标题 */
+  --fs-3xl: 28px;   /* 大数字/主标题 */
+
+  /* ---------- 空间（8pt 网格） ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 8px;    /* 输入框/小标签 */
+  --radius-md: 10px;   /* 按钮 */
+  --radius-lg: 14px;   /* 卡片 */
+  --radius-stamp: 6px; /* 印章徽章角 */
+
+  /* ---------- 阴影（暖色调） ---------- */
+  --shadow-card:  0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-hover: 0 8px 24px -8px rgba(28, 25, 23, 0.14);
+  --shadow-up:    0 -8px 24px rgba(28, 25, 23, 0.10); /* 弹层/底部下单栏 */
+
+  /* ---------- 动效 ---------- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast:   120ms;
+  --dur-normal: 200ms;
+
+  /* ---------- z-index 分层 ---------- */
+  --z-navbar:  100;
+  --z-sticky:  50;
+  --z-overlay: 1000;
+}
+
+/* ==========================================================================
+ * 通用工具类（u- 前缀）
+ * ========================================================================== */
+
+/* 衬线展示字体：页面大标题、金额、评分、看板大数 */
+.u-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* 等宽数字：金额、评分、表格数字，保证列对齐 */
+.u-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* 琥珀强调金额 */
+.u-money {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 区块标题：墨色 + 青碧竖条 */
+.u-block-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--ink);
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--primary);
+  line-height: 1.4;
+}
+
+/* 次要文字 */
+.u-muted {
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+
+/* ==========================================================================
+ * 手账质感工具类（方案 A）
+ * ========================================================================== */
+
+/* 纸张肌理：极细噪点叠在整页之上，pointer-events 穿透 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 和纸胶带：半透长条 + 微旋转，贴在卡片边角 */
+.u-tape {
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 52px;
+  height: 14px;
+  background: rgba(217, 242, 238, 0.85);
+  border-left: 1px dashed rgba(15, 118, 110, 0.35);
+  border-right: 1px dashed rgba(15, 118, 110, 0.35);
+  transform: rotate(-3deg);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.u-tape.amber {
+  background: rgba(254, 243, 199, 0.9);
+  border-left-color: rgba(217, 119, 6, 0.35);
+  border-right-color: rgba(217, 119, 6, 0.35);
+  transform: rotate(2.5deg);
+}
+
+/* 手账虚线分隔 */
+.u-divider {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: var(--space-4) 0;
+}
+
+/* 手账日期行：衬线小字，「10月18日 · 周日」 */
+.u-journal-date {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.u-journal-date::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+/* ==========================================================================
+ * 尊重 prefers-reduced-motion：该偏好下全部动画归零
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
